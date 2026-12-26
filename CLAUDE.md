@@ -11,7 +11,7 @@ This is a digital children's book website created by a father for his children. 
 ```bash
 npm run dev      # Start dev server with TinaCMS (tinacms dev -c "vite dev")
 npm run build    # Build for production (tinacms build && vite build)
-npm run start    # Run production server (node dist/server/server.js)
+npm run start    # Run production server (node .output/server/index.mjs)
 ```
 
 Node.js 22.x required (see .nvmrc).

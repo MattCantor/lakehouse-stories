@@ -9,11 +9,7 @@ export default defineConfig({
     viteTsConfigPaths({
       projects: ["./tsconfig.json"],
     }),
-    tanstackStart({
-      ssr: {
-        entry: "./src/entry-server.tsx",
-      },
-    }),
+    tanstackStart(),
     nitro(),
     react(),
   ],
