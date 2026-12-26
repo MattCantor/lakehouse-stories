@@ -3,7 +3,6 @@ import {
   HeadContent,
   Outlet,
   Scripts,
-  ScrollRestoration,
   createRootRoute,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -47,7 +46,6 @@ function RootDocument({ children }: { children: ReactNode }) {
       <body className="font-sans bg-center bg-no-repeat bg-cover bg-[url('/illustrations/lakehouse/Lakehouse1.1.png')] min-h-screen">
         <Navbar />
         {children}
-        <ScrollRestoration />
         <Scripts />
       </body>
     </html>

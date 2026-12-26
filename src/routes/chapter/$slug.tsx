@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { TinaMarkdown } from "tinacms/dist/rich-text";
+import { TinaMarkdown, type Components } from "tinacms/dist/rich-text";
 import { client } from "../../../tina/__generated__/client";
 import Paginate from "../../components/paginate";
-import Illustration from "../../components/illustration";
+import Illustration, {
+  type IllustrationProps,
+} from "../../components/illustration";
 
 interface ChapterData {
   post: {
@@ -16,7 +18,7 @@ interface ChapterData {
 }
 
 const getChapter = createServerFn({ method: "GET" })
-  .inputValidator((slug: string) => slug)
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }): Promise<ChapterData> => {
     const post = await client.queries.chapter({ relativePath: `${slug}.mdx` });
 
@@ -47,11 +49,11 @@ const getChapter = createServerFn({ method: "GET" })
     };
   });
 
-const components = {
-  p: (props: { children: React.ReactNode }) => {
+const components: Components<{ Illustration: IllustrationProps }> = {
+  p: (props) => {
     return (
       <p className="indent-6 text-justify p-2 first-of-type:first-letter:text-3xl first-of-type:first-letter:font-bold first-of-type:first-letter:uppercase last-of-type:pb-8">
-        {props.children}
+        {props?.children}
       </p>
     );
   },

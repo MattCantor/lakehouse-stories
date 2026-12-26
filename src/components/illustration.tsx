@@ -1,4 +1,4 @@
-interface IllustrationProps {
+export interface IllustrationProps {
   src: string;
   alt: string;
   float?: "left" | "right";
